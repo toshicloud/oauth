@@ -2104,7 +2104,7 @@ fn debug_shows_no_credential() {
     };
     let device = SignIn::Device {
         user_code: secret(),
-        verification_uri: format!("https://issuer.test/activate?user_code={ACCESS}"),
+        verification_uri: format!("https://issuer.test/activate/{ACCESS}"),
     };
     for shown in [
         format!("{begin:?}"),

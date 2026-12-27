@@ -53,5 +53,5 @@ pub use service::{OAuthService, PENDING_MAX, PENDING_TTL_SECS, WAIT_MS};
 mod tests;
 
 #[cfg(doctest)]
-#[doc = include_str!("../../../README.md")]
+#[doc = include_str!("../README.md")]
 mod readme_doctests {}

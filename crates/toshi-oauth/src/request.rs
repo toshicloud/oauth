@@ -115,7 +115,8 @@ impl fmt::Debug for BeginRequest {
     }
 }
 
-/// A begun sign-in: what to show the user. `Debug` hides the authorize URL's query.
+/// A begun sign-in: what to show the user. `Debug` hides the authorize URL's query, and
+/// a device code's user code and page.
 #[derive(Clone, PartialEq, Eq)]
 #[non_exhaustive]
 pub enum SignIn {
@@ -140,15 +141,12 @@ impl fmt::Debug for SignIn {
                 .debug_struct("Browser")
                 .field("url", &url.split('?').next().unwrap_or(""))
                 .finish_non_exhaustive(),
-            Self::Device {
-                verification_uri, ..
-            } => f
+            // The page's path or query may hold the user code.
+            Self::Device { .. } => f
                 .debug_struct("Device")
-                .field(
-                    "verification_uri",
-                    &verification_uri.split('?').next().unwrap_or(""),
-                )
-                .finish_non_exhaustive(),
+                .field("user_code", &"<redacted>")
+                .field("verification_uri", &"<redacted>")
+                .finish(),
         }
     }
 }
