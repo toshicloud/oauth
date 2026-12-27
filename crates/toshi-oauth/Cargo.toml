@@ -1,0 +1,24 @@
+[package]
+name = "toshi-oauth"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "OAuth 2.0 sign-ins for native applications: PKCE on a loopback redirect, device codes, OIDC RS256 ID-token checks, and single-flight refresh"
+readme = "README.md"
+keywords = ["oauth", "pkce", "oidc", "jwt", "authentication"]
+categories = ["authentication", "web-programming"]
+include = ["src/**", "Cargo.toml", "README.md", "LICENSE-*"]
+
+[dependencies]
+base64.workspace = true
+getrandom.workspace = true
+ring.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toshi-egress-policy.workspace = true
+
+[lints]
+workspace = true
